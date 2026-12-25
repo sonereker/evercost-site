@@ -73,7 +73,7 @@ def expense_list(view):
     shown = [e for e in EXPENSES if test(e)]
     total, in_year = yearly(shown), view == "yearly"
     first, second = (f"{whole(total)}</b> a year", f"{whole(total / 12)} a month") if in_year else (f"{whole(total / 12)}</b> a month", f"{whole(total)} a year")
-    out = [f'<div class="list"><div class="lh"><strong>{title}</strong><div><div><b>{first}</div><small>{second}</small></div></div>']
+    out = [f'<div class="list"><div class="lh"><div class="lt"><strong>{title}</strong><small>{len(shown)} expenses</small></div><div><div><b>{first}</div><small>{second}</small></div></div>']
     for category, name in CATEGORIES:
         inside = sorted((e for e in shown if e[1] == category), key=lambda e: -e[2] * e[3])
         if not inside: continue
@@ -127,8 +127,9 @@ def settings(label):
 
 
 def both(label):
-    """The Mac window with the iPhone beside it, on one background."""
+    """The Mac window with the iPhone beside it, on one background. The screenshot is light, so dark mode shows the drawing."""
     mac = window("all", "").split(">", 1)[1].removesuffix("</div>")
+    mac = mac.replace('<div class="win">', '<div class="win"><img class="shot" src="{{file mac.webp}}" alt="" width="1920" height="1400">')
     return f'<div class="stage pair" role="img" aria-label="{label}">{mac}{phone("").replace(' role="img" aria-label=""', "")}</div>'
 
 
