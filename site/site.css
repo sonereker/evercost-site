@@ -92,9 +92,9 @@ th,td{text-align:left;vertical-align:top;padding:11px 16px 11px 0;border-bottom:
 .review .rr{padding-inline:16px}.panel .review>strong,.review .rh{padding-inline:16px}
 .page>.cards{grid-template-columns:1fr;margin-top:32px}
 }
-.panel .set p{margin:0}.pair{position:relative}.pair .ui{--u:min(1px,100cqw/1340)}.pair .win{margin-inline:calc(var(--u)*26) 0}
-.pair .phone{position:absolute;right:2.2%;bottom:5%;width:25.4%;border-width:6px}.pair .phone .ui{--u:calc(100cqw/390)}
+.panel .set p{margin:0}.pair{position:relative}.pair .ui{--u:min(1px,100cqw/1340)}.pair .win{margin-inline:calc(var(--u)*52) 0}
+.pair .phone{position:absolute;right:3.75%;bottom:6%;width:21%;border-width:5px}.pair .phone .ui{--u:calc(100cqw/390)}
 @media(max-width:960px){.review .rr u{display:none}
-.pair .ui{--u:calc(100cqw/1040)}.pair .side{display:none}.pair .list{inset:0}.pair .win{width:calc(var(--u)*640)}.pair .phone{width:34%}}
-@media(max-width:720px){.pair .win{display:none}.pair .phone{position:static;width:min(320px,94%);margin:8px auto;border-width:7px}.pair .phone .ui{--u:calc(100cqw/390)}}
+.pair .ui{--u:calc(100cqw/1040)}.pair .side{display:none}.pair .list{inset:0}.pair .win{width:calc(var(--u)*690);margin-inline:calc(var(--u)*38) 0}.pair .phone{width:28%}}
+@media(max-width:720px){.pair .win{display:none}.pair .phone{position:static;width:min(264px,80%);margin:8px auto;border-width:6px}.pair .phone .ui{--u:calc(100cqw/390)}}
 @media(max-width:360px){.brand{font-size:0}}
