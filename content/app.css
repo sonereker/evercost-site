@@ -1,6 +1,6 @@
 /* The drawn app. Every px here is one point in the app; build.py makes it scale with --u. */
 .ui{--text:light-dark(rgb(0 0 0/.85),rgb(255 255 255/.85));--soft:light-dark(rgb(0 0 0/.64),rgb(255 255 255/.64));--grey:light-dark(rgb(0 0 0/.5),rgb(255 255 255/.55));--rule:light-dark(rgb(0 0 0/.1),rgb(255 255 255/.12));--paper:light-dark(#fff,#1e1e1e);--accent:light-dark(#007aff,#0a84ff);--button:light-dark(rgb(0 0 0/.07),rgb(255 255 255/.1));
-font-family:-apple-system,BlinkMacSystemFont,system-ui,sans-serif;font-size:13px;line-height:16px;letter-spacing:normal;color:var(--text);cursor:default;user-select:none;-webkit-user-select:none}
+font-family:-apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif;font-size:13px;line-height:16px;letter-spacing:normal;color:var(--text);cursor:default;user-select:none;-webkit-user-select:none}
 .ui :is(em,i,u,small,strong,b){font-style:normal;text-decoration:none}.ui strong{font-weight:600}.ui p{margin:0;color:inherit;max-width:none}
 .ic{flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .s12{width:12px;height:12px}.s15{width:15px;height:15px}.s16{width:16px;height:16px}.s17{width:17px;height:17px}.s19{width:19px;height:19px}.s24{width:24px;height:24px}.s27{width:27px;height:27px}
