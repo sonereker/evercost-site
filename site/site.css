@@ -14,7 +14,7 @@ h1{font-size:clamp(34px,5.6vw,58px);line-height:1.08;letter-spacing:-.025em;font
 .get{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:32px}
 .get button{display:flex;align-items:center;gap:10px;min-height:52px;padding:0 26px 0 22px;border:0;border-radius:99px;background:var(--ink);color:var(--bg);font:inherit;font-weight:550;cursor:pointer}
 .hero .price{margin:0 0 0 10px;font-size:15px;line-height:1.4}.price b{display:block;font-size:17px;font-weight:600;color:var(--ink)}
-.get button:hover{opacity:.88}.get button:focus-visible{outline:2px solid var(--link);outline-offset:3px}
+.get button:disabled{background:none;color:var(--dim);box-shadow:inset 0 0 0 1px light-dark(#c9ccd0,#55565a);cursor:default}.get small{margin-right:-10px;padding:2px 9px;border-radius:99px;background:light-dark(#e6e8eb,#38383b);color:var(--ink);font-size:13px;line-height:20px;font-weight:600}.get button:enabled:hover{opacity:.88}.get button:focus-visible{outline:2px solid var(--link);outline-offset:3px}
 .hero .note{font-size:15px;margin-top:12px;min-height:1.5em}
 body{overflow-x:clip}
 .shots{position:relative;width:min(100vw - 48px,1284px);left:50%;translate:-50%}

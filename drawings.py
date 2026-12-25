@@ -143,7 +143,7 @@ def phone(label):
         for title, _, amount, times, when, _, estimate in inside:
             due = "" if times == 12 else f"<small>Yearly, {when}</small>"
             out.append(f'<div class="pr"><span>{title}{due}</span><b>{"~" * estimate}{exact(amount)}</b></div>')
-    return picture(label, "".join(out) + "</div>", "phone")
+    return picture(label, "".join(out) + '<div class="soon">Coming soon</div></div>', "phone")
 
 
 def draw(match):
