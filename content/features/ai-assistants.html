@@ -1,0 +1,52 @@
+title: Fill in your expenses with Claude or ChatGPT, over MCP | Evercost
+name: AI assistants
+heading: Let Claude or ChatGPT fill in your expenses
+order: 13
+updated: 2026-12-25
+summary: Claude, ChatGPT and others can add your expenses and keep them up to date.
+description: Connect Claude, Claude Code or ChatGPT to Evercost over MCP. Give it your notes or a statement, and it adds your fixed expenses for you. Off by default.
+intro: Give your assistant some notes, a spreadsheet or a bank statement, and it adds the expenses to Evercost for you. It works on the Mac, through MCP, the open standard that lets assistants use apps.
+app: Your assistant fills in the list. You see the total.
+related: /features/fixed-expenses/ /guides/fixed-expenses/
+---
+<figure class="wide">{{draw assistant: The setup window in Evercost: turn on access, connect Claude, Claude Code or ChatGPT, then give it a statement, a spreadsheet or your notes.}}<figcaption>The setup window is in the File menu, under “Ask Your AI Assistant…”.</figcaption></figure>
+
+<h2>What you can ask</h2>
+<p>Evercost suggests this to start with:</p>
+<blockquote>Find everything I pay every month or every year and add it to Evercost. Ask me about anything you’re not sure of.</blockquote>
+<p>After that, ask the way you would ask a person:</p>
+<ul>
+<li>“My rent went up to 1,900. Change it in Evercost.”</li>
+<li>“Add my car insurance, 1,240 a year, due January 19.”</li>
+<li>“I spend about 400 a month on groceries. Add it as an estimate.”</li>
+<li>“Which three expenses cost me the most in a year?”</li>
+<li>“What would I save if I cancelled the gym and the music subscription?”</li>
+</ul>
+
+<h2>What an assistant can do</h2>
+<div class="scroll"><table>
+<thead><tr><th>Action</th><th>What to know</th></tr></thead>
+<tbody>
+<tr><td>Read your expenses and totals</td><td>Every expense, with the monthly and yearly total</td></tr>
+<tr><td>Add an expense</td><td>With its category, due months and day, note and currency, or as an estimate</td></tr>
+<tr><td>Change an expense</td><td>Only the parts you ask for. The rest stays the same</td></tr>
+<tr><td>Delete an expense</td><td>Evercost asks you first, every time</td></tr>
+<tr><td>Change the main currency</td><td>Amounts keep their numbers and aren’t converted</td></tr>
+</tbody>
+</table></div>
+<p>It uses the categories you already have and can’t create new ones. It also can’t open the window where Evercost reads bank statements. If you want a statement to stay on your Mac, drop it on Evercost instead of giving it to the assistant.</p>
+
+<h2>How to connect</h2>
+<p>In Evercost, choose File, then “Ask Your AI Assistant…”, and turn on “Let AI assistants use Evercost”. Then connect the one you use.</p>
+<h3>Claude</h3>
+<p>Click “Add to Claude…”. The Claude app opens and offers to install Evercost. You need the Claude app for Mac, not the website.</p>
+<h3>Claude Code</h3>
+<p>Click “Copy for Claude Code”, paste the command into Terminal and press Return.</p>
+<h3>ChatGPT</h3>
+<p>Click “Copy for ChatGPT”. In the ChatGPT app for Mac, open Settings, choose “MCP servers”, then “Add server”. Name it Evercost, choose STDIO and enter the command you copied. Save it and choose “Restart”. <a href="https://learn.chatgpt.com/docs/extend/mcp">OpenAI’s guide</a> has the details.</p>
+<h3>Other assistants</h3>
+<p>Any assistant on your Mac that can start a local MCP server can use the same command. Assistants that only run on a website can’t reach Evercost.</p>
+
+<h2>Privacy</h2>
+<p>Access is off until you turn it on, and you can turn it off again in Settings. While it is on, what an assistant reads from Evercost is sent to the company behind it and stays in your chat history, like anything else you tell it. The same goes for a statement or spreadsheet you give it.</p>
+<p>The connection between the assistant and Evercost stays on your Mac. Evercost opens no door to the internet for it.</p>

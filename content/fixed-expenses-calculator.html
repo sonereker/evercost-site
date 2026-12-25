@@ -1,0 +1,40 @@
+title: Fixed expenses calculator: monthly and yearly total | Evercost
+name: Fixed expenses calculator
+heading: Fixed expenses calculator
+order: 30
+updated: 2026-12-25
+summary: Add up monthly, weekly and yearly costs in your browser.
+description: Add up your monthly expenses, with weekly and yearly bills converted for you. Free, no sign-up, and your numbers never leave your browser.
+intro: Enter what you pay and how often. The calculator turns it all into one monthly and one yearly total. Your numbers stay in this browser tab: nothing is sent or saved.
+app: This page forgets your numbers when you close it. Evercost keeps them, shows when yearly bills are due, and works with Claude and ChatGPT.
+related: /guides/fixed-expenses/ /features/yearly-bills/
+---
+<noscript><p>The calculator needs JavaScript. Without it, add up your monthly costs, then add each yearly cost divided by 12.</p></noscript>
+<section class="calc" aria-label="Calculator" hidden>
+<div class="line head" aria-hidden="true"><span>Expense</span><span>Amount</span><span>How often</span><span></span></div>
+<div class="lines"></div>
+<template><div class="line" role="group" aria-label="Expense"><input name="name" aria-label="Expense" placeholder="Expense" autocomplete="off"><input name="amount" aria-label="Amount" placeholder="0" inputmode="decimal" autocomplete="off"><select name="often" aria-label="How often"><option value="52">Weekly</option><option value="26">Every 2 weeks</option><option value="12">Monthly</option><option value="4">Every 3 months</option><option value="2">Twice a year</option><option value="1">Yearly</option></select><button type="button" aria-label="Remove expense"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div></template>
+<div class="bar"><button type="button" class="add">Add expense</button><label>Currency <select name="currency"><option>USD</option><option>EUR</option><option>GBP</option><option>CAD</option><option>AUD</option><option>CHF</option><option>INR</option><option>TRY</option></select></label></div>
+<p class="problem" role="alert"></p>
+<output><strong>$0.00</strong> a month<span class="year">$0.00 a year</span></output>
+</section>
+<script src="{{file calculator.js}}" defer></script>
+
+<h2>How it counts</h2>
+<p>Everything is turned into a yearly amount first, then divided by 12:</p>
+<div class="scroll"><table>
+<thead><tr><th>How often</th><th>Times a year</th><th class="num">$100 is, per month</th></tr></thead>
+<tbody>
+<tr><td>Weekly</td><td>52</td><td class="num">$433.33</td></tr>
+<tr><td>Every 2 weeks</td><td>26</td><td class="num">$216.67</td></tr>
+<tr><td>Monthly</td><td>12</td><td class="num">$100.00</td></tr>
+<tr><td>Every 3 months</td><td>4</td><td class="num">$33.33</td></tr>
+<tr><td>Twice a year</td><td>2</td><td class="num">$16.67</td></tr>
+<tr><td>Yearly</td><td>1</td><td class="num">$8.33</td></tr>
+</tbody>
+</table></div>
+<p>A weekly cost is more than four times its amount per month, because most months are longer than four weeks. Multiplying by four leaves out four weeks a year.</p>
+
+<h2>What to put in</h2>
+<p>Start with rent or mortgage, then bills, insurance, transport, loans and subscriptions. Then add the yearly ones: property tax, car registration, memberships. For costs that change, such as electricity or groceries, use the average of the last three months.</p>
+<p>The <a href="/guides/fixed-expenses/">list of fixed expenses examples</a> helps you find what you missed.</p>

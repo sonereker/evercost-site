@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixed expenses calculator: monthly and yearly total | Evercost</title>
+<meta name="description" content="Add up your monthly expenses, with weekly and yearly bills converted for you. Free, no sign-up, and your numbers never leave your browser.">
+<link rel="canonical" href="https://evercost.app/fixed-expenses-calculator/">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:site_name" content="Evercost">
+<meta property="og:title" content="Fixed expenses calculator: monthly and yearly total | Evercost">
+<meta property="og:description" content="Add up your monthly expenses, with weekly and yearly bills converted for you. Free, no sign-up, and your numbers never leave your browser.">
+<meta property="og:url" content="https://evercost.app/fixed-expenses-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://evercost.app/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Evercost on the Mac and on iPhone with a list of fixed expenses and their monthly total">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="/site.css?v=a91befc2">
+<link rel="stylesheet" href="/app.css?v=0cae7817">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Evercost", "item": "https://evercost.app/"}, {"@type": "ListItem", "position": 2, "name": "Fixed expenses calculator", "item": "https://evercost.app/fixed-expenses-calculator/"}]}</script>
+</head>
+<body>
+<div class="wrap">
+<header>
+<a class="brand" href="/"><svg viewBox="188 188 648 648" aria-hidden="true"><path fill-rule="evenodd" d="M195.57 512a316.43 316.43 0 1 0 632.87 0a316.43 316.43 0 1 0 -632.87 0ZM316.43 391.13H707.57V483.47H316.43ZM316.43 540.53H707.57V632.87H316.43Z"/></svg>Evercost</a>
+<nav aria-label="Main"><a href="/features/">Features</a><a href="/guides/">Guides</a><a href="/fixed-expenses-calculator/" aria-current="page">Calculator</a><a href="/support/">Support</a></nav>
+</header>
+<main class="page">
+<h1>Fixed expenses calculator</h1>
+<p class="intro">Enter what you pay and how often. The calculator turns it all into one monthly and one yearly total. Your numbers stay in this browser tab: nothing is sent or saved.</p>
+<noscript><p>The calculator needs JavaScript. Without it, add up your monthly costs, then add each yearly cost divided by 12.</p></noscript>
+<section class="calc" aria-label="Calculator" hidden>
+<div class="line head" aria-hidden="true"><span>Expense</span><span>Amount</span><span>How often</span><span></span></div>
+<div class="lines"></div>
+<template><div class="line" role="group" aria-label="Expense"><input name="name" aria-label="Expense" placeholder="Expense" autocomplete="off"><input name="amount" aria-label="Amount" placeholder="0" inputmode="decimal" autocomplete="off"><select name="often" aria-label="How often"><option value="52">Weekly</option><option value="26">Every 2 weeks</option><option value="12">Monthly</option><option value="4">Every 3 months</option><option value="2">Twice a year</option><option value="1">Yearly</option></select><button type="button" aria-label="Remove expense"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div></template>
+<div class="bar"><button type="button" class="add">Add expense</button><label>Currency <select name="currency"><option>USD</option><option>EUR</option><option>GBP</option><option>CAD</option><option>AUD</option><option>CHF</option><option>INR</option><option>TRY</option></select></label></div>
+<p class="problem" role="alert"></p>
+<output><strong>$0.00</strong> a month<span class="year">$0.00 a year</span></output>
+</section>
+<script src="/calculator.js?v=98d34243" defer></script>
+
+<h2>How it counts</h2>
+<p>Everything is turned into a yearly amount first, then divided by 12:</p>
+<div class="scroll"><table>
+<thead><tr><th>How often</th><th>Times a year</th><th class="num">$100 is, per month</th></tr></thead>
+<tbody>
+<tr><td>Weekly</td><td>52</td><td class="num">$433.33</td></tr>
+<tr><td>Every 2 weeks</td><td>26</td><td class="num">$216.67</td></tr>
+<tr><td>Monthly</td><td>12</td><td class="num">$100.00</td></tr>
+<tr><td>Every 3 months</td><td>4</td><td class="num">$33.33</td></tr>
+<tr><td>Twice a year</td><td>2</td><td class="num">$16.67</td></tr>
+<tr><td>Yearly</td><td>1</td><td class="num">$8.33</td></tr>
+</tbody>
+</table></div>
+<p>A weekly cost is more than four times its amount per month, because most months are longer than four weeks. Multiplying by four leaves out four weeks a year.</p>
+
+<h2>What to put in</h2>
+<p>Start with rent or mortgage, then bills, insurance, transport, loans and subscriptions. Then add the yearly ones: property tax, car registration, memberships. For costs that change, such as electricity or groceries, use the average of the last three months.</p>
+<p>The <a href="/guides/fixed-expenses/">list of fixed expenses examples</a> helps you find what you missed.</p>
+<section class="app"><h2>Evercost for Mac and iPhone</h2><p>This page forgets your numbers when you close it. Evercost keeps them, shows when yearly bills are due, and works with Claude and ChatGPT.</p>
+<div class="get">
+<button type="button" data-store=""><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 5a2 2 0 0 1 2 2v8.526a2 2 0 0 0 .212.897l1.068 2.127a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45l1.068-2.127A2 2 0 0 0 4 15.526V7a2 2 0 0 1 2-2z" /><path d="M20.054 15.987H3.946" /></svg><span>Get for Mac</span></button>
+<button type="button" data-store=""><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2" ry="2" /><path d="M12 18h.01" /></svg><span>Get for iPhone</span></button>
+<p class="price"><b>$6.99 for both</b><span>One purchase, Mac and iPhone</span></p>
+</div>
+<p class="note" role="status"></p></section>
+<section class="next"><h2 class="hide">Read next</h2><div class="cards"><div><h3><a href="/guides/fixed-expenses/">What are fixed expenses?</a></h3><p>A clear answer, a list of examples, and how to work out your own total.</p></div><div><h3><a href="/features/yearly-bills/">Yearly bills</a></h3><p>Insurance, taxes and other yearly bills, spread over twelve months.</p></div></div></section>
+</main>
+<footer><div><h2>Features</h2><ul><li><a href="/features/fixed-expenses/">Monthly and yearly totals</a></li><li><a href="/features/yearly-bills/">Yearly bills</a></li><li><a href="/features/ai-assistants/">AI assistants</a></li></ul></div><div><h2>Guides</h2><ul><li><a href="/guides/fixed-expenses/">What are fixed expenses?</a></li><li><a href="/guides/fixed-vs-variable-expenses/">Fixed vs variable expenses</a></li></ul></div><div><h2>Tools</h2><ul><li><a href="/fixed-expenses-calculator/">Fixed expenses calculator</a></li></ul></div><div><h2>Evercost</h2><ul><li><a href="/">Home</a></li><li><a href="/support/">Support</a></li><li><a href="/#privacy">Privacy</a></li></ul></div><p>The Mac app needs macOS 15 or later. Suggestions from Apple Intelligence need macOS 26 and a Mac that supports it.</p></footer>
+</div>
+<script src="/site.js?v=9d272ebc"></script>
+</body>
+</html>

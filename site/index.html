@@ -3,128 +3,98 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Evercost: what your fixed expenses add up to</title>
-<meta name="description" content="For Mac and iPhone. See what your rent, bills, insurance and subscriptions cost you, and find the repeating payments you forgot about.">
+<title>Evercost: know your fixed expenses, monthly and yearly</title>
+<meta name="description" content="Evercost adds up your rent, bills, insurance and subscriptions into one monthly and yearly total. Fill it in yourself, or let Claude or ChatGPT do it.">
 <link rel="canonical" href="https://evercost.app/">
-<link rel="icon" href="favicon.ico" sizes="32x32">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta property="og:title" content="Evercost">
-<meta property="og:description" content="What your fixed expenses add up to, including the repeating payments you forgot about.">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:site_name" content="Evercost">
+<meta property="og:title" content="Evercost: know your fixed expenses, monthly and yearly">
+<meta property="og:description" content="Evercost adds up your rent, bills, insurance and subscriptions into one monthly and yearly total. Fill it in yourself, or let Claude or ChatGPT do it.">
 <meta property="og:url" content="https://evercost.app/">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://evercost.app/icon-512.png">
+<meta property="og:image" content="https://evercost.app/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Evercost on the Mac and on iPhone with a list of fixed expenses and their monthly total">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="color-scheme" content="light dark">
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1b1d);--ink:light-dark(#25282c,#ececee);--dim:light-dark(#62676f,#a4a6ab);--line:light-dark(#e3e5e8,#36373a);--link:light-dark(#1b67d8,#7fb2ff)}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
-.wrap{max-width:1040px;margin:auto;padding:0 24px}
-a{color:var(--link);text-underline-offset:3px}
-a:focus-visible{outline:2px solid var(--link);outline-offset:4px;border-radius:3px}
-header{display:flex;align-items:center;justify-content:space-between;padding-block:24px}
-.brand{display:flex;align-items:center;gap:8px;font-size:20px;letter-spacing:-.01em;font-weight:600}
-.brand svg{width:26px;height:26px;fill:currentColor;position:relative;top:1px}
-.hero{padding-block:72px 56px}
-h1{font-size:clamp(34px,5.6vw,58px);line-height:1.08;letter-spacing:-.025em;font-weight:650;margin:0;max-width:16ch;text-wrap:balance}
-.hero p{font-size:20px;line-height:1.5;color:var(--dim);max-width:34em;margin:22px 0 0;text-wrap:pretty}
-.get{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:32px}
-.get button{display:flex;align-items:center;gap:10px;min-height:52px;padding:0 26px 0 22px;border:0;border-radius:99px;background:var(--ink);color:var(--bg);font:inherit;font-weight:550;cursor:pointer}
-.hero .price{margin:0 0 0 10px;font-size:15px;line-height:1.4}.price b{display:block;font-size:17px;font-weight:600;color:var(--ink)}
-.get button:hover{opacity:.88}.get button:focus-visible{outline:2px solid var(--link);outline-offset:3px}
-.hero .note{font-size:15px;margin-top:12px;min-height:1.5em}
-body{overflow-x:clip}
-.shots{position:relative;width:min(100vw - 48px,1284px);left:50%;translate:-50%}
-.phone{container-type:inline-size;--w:light-dark(#fff,#1e1e1e);--g:light-dark(#7c7f84,#9b9da1);--ic:light-dark(#a9abaf,#77797d);--hl:light-dark(#e6e6e8,#38383a)}
-.scr{letter-spacing:-.012em;font-variant-numeric:tabular-nums;line-height:1.25;color:light-dark(#242528,#e4e4e6);white-space:nowrap;user-select:none;-webkit-user-select:none}
-.scr em{font-style:normal;color:var(--g)}
-.i{flex:none;width:calc(var(--u)*18);height:calc(var(--u)*18);fill:none;stroke:var(--ic);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.c1{stroke:#1b7cf2}.c2{stroke:#d99a00}.c3{stroke:#e5484d}
-.n{display:flex;align-items:center;gap:calc(var(--u)*9);height:calc(var(--u)*34);padding:0 calc(var(--u)*6)}.n em{margin-left:auto}
-.mac{display:block;width:100%;height:auto;border-radius:18px}
-.phone{justify-self:center;box-sizing:border-box;width:300px;border-radius:14%/6.6%;border:7px solid light-dark(#1c1c1e,#3a3a3d);box-shadow:0 24px 50px -14px rgb(0 0 0/.45);overflow:hidden}
-.scr{--u:calc(100cqw/390);height:calc(var(--u)*844);box-sizing:border-box;padding:0 calc(var(--u)*18);background:var(--w);font-size:calc(var(--u)*17)}
-.scr .i{width:calc(var(--u)*22);height:calc(var(--u)*22)}.scr .n{height:calc(var(--u)*50);gap:calc(var(--u)*14)}.scr .n em{font-size:calc(var(--u)*16)}
-.clock{padding:calc(var(--u)*17) calc(var(--u)*16) 0;font-size:calc(var(--u)*16);font-weight:600}
-.pt{display:flex;justify-content:space-between;align-items:flex-start;padding:calc(var(--u)*26) calc(var(--u)*6) calc(var(--u)*20);color:var(--g)}.pt b{font-size:calc(var(--u)*42);font-weight:600;letter-spacing:-.02em;line-height:1.15;color:light-dark(#242528,#e4e4e6)}.pt small{font-size:calc(var(--u)*15)}.scr .pt .i{width:calc(var(--u)*27);height:calc(var(--u)*27);margin-top:calc(var(--u)*10);stroke:var(--link)}
-.pc{margin:calc(var(--u)*16) calc(var(--u)*6) 0;padding:calc(var(--u)*20) 0 calc(var(--u)*6);border-top:1px solid var(--hl);font-size:calc(var(--u)*15);color:var(--g)}
-.found{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:64px;align-items:center;padding-block:96px}
-.found h2{font-size:clamp(26px,3.2vw,34px);line-height:1.15;letter-spacing:-.02em;margin-bottom:16px;text-wrap:balance}
-.found p{margin:0;color:var(--dim);text-wrap:pretty}.found p+p{margin-top:14px}.found strong{font-weight:600;color:var(--ink)}
-.sheet{border-radius:14px;background:light-dark(#fff,#242426);box-shadow:0 0 0 1px var(--line),0 24px 60px -20px rgb(0 0 0/.28);padding:20px 22px 16px;font-size:14px;line-height:1.35;font-variant-numeric:tabular-nums}
-.sheet small{display:block;font-size:12px;font-weight:400;color:var(--dim);margin-top:2px}
-.fh{font-size:18px;font-weight:600;padding-bottom:14px;border-bottom:1px solid var(--line)}.fs{font-size:15px;font-weight:600;padding:18px 0 4px}
-.fr{display:flex;align-items:center;gap:12px;padding:8px 0}.fr span{flex:1;min-width:0}.fr em{font-style:normal;width:104px;color:var(--dim)}.fr b{font-weight:500;width:56px;text-align:right}
-.fr i{flex:none;width:16px;height:16px;border-radius:4px;background:#0a63e0}.fr svg{display:block;width:12px;margin:2px;fill:none;stroke:#fff;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
-.ff{display:flex;justify-content:flex-end;gap:8px;margin-top:12px;padding-top:14px;border-top:1px solid var(--line)}.ff u{text-decoration:none;font-size:13px;padding:5px 13px;border-radius:7px;background:light-dark(#efeff1,#3a3a3d)}.ff u+u{background:#0a63e0;color:#fff}
-.pocket{padding-top:0}
-.points{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 48px;padding-block:72px 88px;border-top:1px solid var(--line)}
-h2{font-size:20px;line-height:1.3;letter-spacing:-.01em;font-weight:600;margin:0 0 6px}
-.points p,.privacy p{margin:0;color:var(--dim);max-width:36em;text-wrap:pretty}
-.privacy{border-top:1px solid var(--line);padding-block:56px 72px}
-.privacy h2{font-size:26px;margin-bottom:12px}
-.privacy p+p{margin-top:12px}
-footer{border-top:1px solid var(--line);padding-block:24px 40px;font-size:15px;color:var(--dim)}
-@media(max-width:720px){.hero{padding-block:40px 40px}.points{grid-template-columns:1fr;gap:32px;padding-block:56px}.found{grid-template-columns:minmax(0,1fr);gap:36px;padding-block:56px 64px}.sheet{padding:18px 16px 14px}.fr em{display:none}.get button{flex:1 1 100%}.get button{justify-content:center}.hero .price{margin:4px 0 0}.shots{width:calc(100vw - 24px)}.mac{border-radius:10px}.pocket{padding-top:0}.pocket .phone{order:1;width:260px}}
-</style>
+<link rel="stylesheet" href="/site.css?v=a91befc2">
+<link rel="stylesheet" href="/app.css?v=0cae7817">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Evercost", "url": "https://evercost.app/"}</script>
 </head>
 <body>
 <div class="wrap">
 <header>
-<span class="brand"><svg viewBox="188 188 648 648" aria-hidden="true"><path fill-rule="evenodd" d="M195.57 512a316.43 316.43 0 1 0 632.87 0a316.43 316.43 0 1 0 -632.87 0ZM316.43 391.13H707.57V483.47H316.43ZM316.43 540.53H707.57V632.87H316.43Z"/></svg>Evercost</span>
+<a class="brand" href="/"><svg viewBox="188 188 648 648" aria-hidden="true"><path fill-rule="evenodd" d="M195.57 512a316.43 316.43 0 1 0 632.87 0a316.43 316.43 0 1 0 -632.87 0ZM316.43 391.13H707.57V483.47H316.43ZM316.43 540.53H707.57V632.87H316.43Z"/></svg>Evercost</a>
+<nav aria-label="Main"><a href="/features/">Features</a><a href="/guides/">Guides</a><a href="/fixed-expenses-calculator/">Calculator</a><a href="/support/">Support</a></nav>
 </header>
 <main>
 <section class="hero">
 <h1>What your life costs before you spend anything</h1>
-<p>Evercost adds up your rent, bills, insurance and subscriptions. It also finds the sneaky repeating payments you forgot about, like old trials and unused subscriptions.</p>
+<p>Evercost adds up your fixed expenses: rent, bills, insurance, subscriptions and everything else you pay every month or every year. Fill it in yourself, or let Claude or ChatGPT do it for you. iCloud keeps it in sync on your Mac and iPhone.</p>
 <div class="get">
 <button type="button" data-store=""><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 5a2 2 0 0 1 2 2v8.526a2 2 0 0 0 .212.897l1.068 2.127a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45l1.068-2.127A2 2 0 0 0 4 15.526V7a2 2 0 0 1 2-2z" /><path d="M20.054 15.987H3.946" /></svg><span>Get for Mac</span></button>
 <button type="button" data-store=""><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2" ry="2" /><path d="M12 18h.01" /></svg><span>Get for iPhone</span></button>
 <p class="price"><b>$6.99 for both</b><span>One purchase, Mac and iPhone</span></p>
 </div>
-<p class="note" id="note" role="status"></p>
+<p class="note" role="status"></p>
 </section>
 <div class="shots">
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="layers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" /><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" /><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /></symbol><symbol id="repeat" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4" /><path d="M3 11v-1a4 4 0 0 1 4-4h14" /><path d="m7 22-4-4 4-4" /><path d="M21 13v1a4 4 0 0 1-4 4H3" /></symbol><symbol id="calendar" viewBox="0 0 24 24"><path d="M8 2v3" /><path d="M16 2v3" /><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18" /></symbol><symbol id="house" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></symbol><symbol id="receipt-text" viewBox="0 0 24 24"><path d="M13 16H8" /><path d="M14 8H8" /><path d="M16 12H8" /><path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z" /></symbol><symbol id="car" viewBox="0 0 24 24"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2" /><circle cx="7" cy="17" r="2" /><path d="M9 17h6" /><circle cx="17" cy="17" r="2" /></symbol><symbol id="heart-pulse" viewBox="0 0 24 24"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" /><path d="M3.22 13H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27" /></symbol><symbol id="circle-play" viewBox="0 0 24 24"><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z" /><circle cx="12" cy="12" r="10" /></symbol><symbol id="briefcase" viewBox="0 0 24 24"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /><rect width="20" height="14" x="2" y="6" rx="2" /></symbol><symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14" /><path d="M12 5v14" /></symbol></svg>
-<img class="mac" src="mac.webp" width="2568" height="1854" alt="Evercost on the Mac with example expenses: $2,370 a month in total, listed under Home, Bills, Car and Health.">
+<div class="stage pair" role="img" aria-label="Evercost on the Mac and on iPhone with the same example expenses: $2,370 a month and $28,438 a year in total, with totals for Home, Bills, Car, Health, Subscriptions and Work."><div class="ui" aria-hidden="true" data-nosnippet><div class="win"><div class="side"><div class="lights"><i></i><i></i><i></i></div><div class="sr on"><svg class="ic s17 " viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" /> <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" /> <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /></svg><span>All expenses</span><em>$2,370</em></div><div class="sr"><svg class="ic s17 " viewBox="0 0 24 24"><path d="m17 2 4 4-4 4" /> <path d="M3 11v-1a4 4 0 0 1 4-4h14" /> <path d="m7 22-4-4 4-4" /> <path d="M21 13v1a4 4 0 0 1-4 4H3" /></svg><span>Monthly</span><em>$2,156</em></div><div class="sr"><svg class="ic s17 " viewBox="0 0 24 24"><path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /></svg><span>Yearly</span><em>$2,560</em></div><div class="sr"><svg class="ic s17 " viewBox="0 0 24 24"><path d="M5 15a6.5 6.5 0 0 1 7 0 6.5 6.5 0 0 0 7 0"/><path d="M5 9a6.5 6.5 0 0 1 7 0 6.5 6.5 0 0 0 7 0"/></svg><span>Estimates</span><em>$245</em></div><div class="sh"><span>Categories</span><svg class="ic s16 " viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="M12 5v14" /></svg></div><div class="sr"><svg class="ic s17 " viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg><span>Home</span><em>$1,835</em></div><div class="sr"><svg class="ic s17 " viewBox="0 0 24 24"><path d="M13 16H8" /> <path d="M14 8H8" /> <path d="M16 12H8" /> <path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z" /></svg><span>Bills</span><em>$145</em></div><div class="sr"><svg class="ic s17 " viewBox="0 0 24 24"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2" /> <circle cx="7" cy="17" r="2" /> <path d="M9 17h6" /> <circle cx="17" cy="17" r="2" /></svg><span>Car</span><em>$263</em></div><div class="sr"><svg class="ic s17 " viewBox="0 0 24 24"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" /> <path d="M3.22 13H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27" /></svg><span>Health</span><em>$40</em></div><div class="sr"><svg class="ic s17 " viewBox="0 0 24 24"><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z" /> <circle cx="12" cy="12" r="10" /></svg><span>Subscriptions</span><em>$12</em></div><div class="sr"><svg class="ic s17 " viewBox="0 0 24 24"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /> <rect width="20" height="14" x="2" y="6" rx="2" /></svg><span>Work</span><em>$75</em></div><div class="tip"><svg class="ic s15 " viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" /> <path d="M9 18h6" /> <path d="M10 22h4" /></svg><div>Let Claude or ChatGPT add expenses for you.<u>Connect…</u></div><svg class="ic s12 " viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></svg></div></div><div class="list"><div class="lh"><strong>All expenses</strong><div><div><b>$2,370</b> a month</div><small>$28,438 a year</small></div></div><div class="gh"><svg class="ic s19 " viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg><strong>Home</strong><em>$1,835 a month</em></div><div class="er"><span>Rent</span><em>Monthly</em><b>$1,800</b></div><div class="er"><span>Home insurance</span><em>Yearly, Jun 4</em><b>$420</b></div><div class="gh"><svg class="ic s19 " viewBox="0 0 24 24"><path d="M13 16H8" /> <path d="M14 8H8" /> <path d="M16 12H8" /> <path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z" /></svg><strong>Bills</strong><em>$145 a month</em></div><div class="er"><span>Electricity</span><em>Monthly</em><b><u>~$85</u></b></div><div class="er"><span>Internet</span><em>Monthly</em><b>$60</b></div><div class="gh"><svg class="ic s19 " viewBox="0 0 24 24"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2" /> <circle cx="7" cy="17" r="2" /> <path d="M9 17h6" /> <circle cx="17" cy="17" r="2" /></svg><strong>Car</strong><em>$263 a month</em></div><div class="er"><span>Fuel</span><em>Monthly</em><b><u>~$160</u></b></div><div class="er"><span>Car insurance<i>In 25 days</i></span><em>Yearly, Jan 19</em><b>$1,240</b></div><div class="gh"><svg class="ic s19 " viewBox="0 0 24 24"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" /> <path d="M3.22 13H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27" /></svg><strong>Health</strong><em>$40 a month</em></div><div class="er"><span>Gym</span><em>Monthly</em><b>$39.50</b></div><div class="gh"><svg class="ic s19 " viewBox="0 0 24 24"><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z" /> <circle cx="12" cy="12" r="10" /></svg><strong>Subscriptions</strong><em>$12 a month</em></div><div class="er"><span>Music</span><em>Monthly</em><b>$11.99</b></div><div class="gh"><svg class="ic s19 " viewBox="0 0 24 24"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /> <rect width="20" height="14" x="2" y="6" rx="2" /></svg><strong>Work</strong><em>$75 a month</em></div><div class="er"><span>Accountant</span><em>Yearly, Apr, Oct</em><b>$900</b></div></div><div class="tools"><svg class="ic s16 " viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M9 15h6" /> <path d="M12 18v-6" /></svg><svg class="ic s17 " viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="M12 5v14" /></svg></div></div></div><div class="phone"><div class="ui" aria-hidden="true" data-nosnippet><div class="scr"><div class="clock">9:41</div><div class="pt"><div><b>$2,370</b><small>a month, $28,438 a year</small></div><i><svg class="ic s27 " viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="M12 5v14" /></svg></i></div><div class="seg"><u>All</u><u>Monthly</u><u>Yearly</u><u>Estimates</u></div><div class="pg"><svg class="ic s24 " viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg><strong>Home</strong><em>$1,835</em></div><div class="pr"><span>Rent</span><b>$1,800</b></div><div class="pr"><span>Home insurance<small>Yearly, Jun 4</small></span><b>$420</b></div><div class="pg"><svg class="ic s24 " viewBox="0 0 24 24"><path d="M13 16H8" /> <path d="M14 8H8" /> <path d="M16 12H8" /> <path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z" /></svg><strong>Bills</strong><em>$145</em></div><div class="pr"><span>Electricity</span><b>~$85</b></div><div class="pr"><span>Internet</span><b>$60</b></div><div class="pg"><svg class="ic s24 " viewBox="0 0 24 24"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2" /> <circle cx="7" cy="17" r="2" /> <path d="M9 17h6" /> <circle cx="17" cy="17" r="2" /></svg><strong>Car</strong><em>$263</em></div><div class="pr"><span>Fuel</span><b>~$160</b></div><div class="pr"><span>Car insurance<small>Yearly, Jan 19</small></span><b>$1,240</b></div><div class="pg"><svg class="ic s24 " viewBox="0 0 24 24"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" /> <path d="M3.22 13H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27" /></svg><strong>Health</strong><em>$40</em></div><div class="pr"><span>Gym</span><b>$39.50</b></div></div></div></div></div>
 </div>
+<section class="found lead" id="ai">
+<div>
+<h2>Let your AI assistant fill it in</h2>
+<p>Give Claude or ChatGPT your notes, a spreadsheet or a bank statement. It adds each expense to Evercost on your Mac, with its category, due date and currency, and you see the total grow.</p>
+<p>It can also answer questions about your expenses, and change or delete them. Evercost asks you before anything is deleted.</p>
+<p>Assistants connect through MCP and only after you turn it on. What an assistant reads is sent to the company behind it.</p>
+<p class="more"><a href="/features/ai-assistants/">How to connect Claude or ChatGPT</a></p>
+</div>
+<div class="sheet" role="img" aria-label="Example chat. You: here are my notes, add everything I pay every month or year to Evercost. Rent 1800, internet 60, gym 39.50, electricity around 85, car insurance 1240 every January 19. The assistant adds the five expenses and answers that they cost $2,088 a month."><div class="chat" aria-hidden="true"><div class="say">Here are my notes. Add everything I pay every month or year to Evercost.<span>Rent 1800, internet 60, gym 39.50, electricity around 85, car insurance 1240 every Jan 19</span></div><div class="did">I added five expenses to Evercost:<div class="rows"><div class="fr"><span>Rent</span><em>Monthly</em><b>$1,800</b></div><div class="fr"><span>Internet</span><em>Monthly</em><b>$60</b></div><div class="fr"><span>Gym</span><em>Monthly</em><b>$39.50</b></div><div class="fr"><span>Electricity</span><em>Estimate</em><b>~$85</b></div><div class="fr"><span>Car insurance</span><em>Yearly, Jan 19</em><b>$1,240</b></div></div>Together they cost $2,088 a month. Electricity is an estimate, because you said “around”.</div></div></div>
+</section>
 <section class="found">
 <div>
-<h2>Find the payments you forgot about</h2>
-<p>Drop a few months of bank statements on the Mac app, as PDF or CSV. Evercost picks out the payments that keep coming back, and you choose which to add.</p>
-<p>The five shown here take $58.96 a month. That is <strong>$708 a year</strong>.</p>
+<h2>Or drop in a bank statement</h2>
+<p>Drop a few months of statements on the Mac app, as PDF or CSV. Evercost finds the payments that keep coming back, and you choose which to add. That includes the ones you forgot, like an old trial.</p>
+<p>The file is read on your Mac and never uploaded. With Apple Intelligence, Evercost also suggests categories and monthly estimates for costs such as groceries and fuel.</p>
 </div>
-<div class="sheet" role="img" aria-label="Example of payments found in a statement: video streaming $17.99, an old phone plan $15.00, a language course $12.99, a magazine trial $9.99 and photo storage $2.99, all paid every month."><div aria-hidden="true"><div class="fh">Choose what to add<small>214 payments, Sep 1 – Nov 30, 2026</small></div><div class="fs">Regular payments</div><div class="fr"><i><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></i><span>Video streaming<small>Every month, last on Nov 21</small></span><em>Subscriptions</em><b>$17.99</b></div><div class="fr"><i><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></i><span>Old phone plan<small>Every month, last on Nov 3</small></span><em>Bills</em><b>$15.00</b></div><div class="fr"><i><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></i><span>Language course<small>Every month, last on Nov 17</small></span><em>Subscriptions</em><b>$12.99</b></div><div class="fr"><i><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></i><span>Magazine trial<small>Every month, last on Nov 9</small></span><em>Subscriptions</em><b>$9.99</b></div><div class="fr"><i><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></i><span>Photo storage<small>Every month, last on Nov 26</small></span><em>Subscriptions</em><b>$2.99</b></div><div class="ff"><u>Cancel</u><u>Add 5 Expenses</u></div></div></div>
-</section>
-<section class="found pocket">
-<div class="phone" role="img" aria-label="Evercost on iPhone, showing the same $2,370 a month with totals for each category.">
-<div class="scr" aria-hidden="true"><div class="clock">9:41</div><div class="pt"><div><b>$2,370</b> a month<br><small>$28,438 a year</small></div><svg class="i"><use href="#plus"/></svg></div><div class="n"><svg class="i c1"><use href="#layers"/></svg><span>All expenses</span><em>$2,370</em></div><div class="n"><svg class="i c2"><use href="#repeat"/></svg><span>Monthly</span><em>$2,156</em></div><div class="n"><svg class="i c3"><use href="#calendar"/></svg><span>Yearly</span><em>$2,560</em></div><div class="pc">Categories</div><div class="n"><svg class="i"><use href="#house"/></svg><span>Home</span><em>$1,835</em></div><div class="n"><svg class="i"><use href="#receipt-text"/></svg><span>Bills</span><em>$145</em></div><div class="n"><svg class="i"><use href="#car"/></svg><span>Car</span><em>$263</em></div><div class="n"><svg class="i"><use href="#heart-pulse"/></svg><span>Health</span><em>$40</em></div><div class="n"><svg class="i"><use href="#circle-play"/></svg><span>Subscriptions</span><em>$12</em></div><div class="n"><svg class="i"><use href="#briefcase"/></svg><span>Work</span><em>$75</em></div></div>
-</div>
-<div>
-<h2>In your pocket too</h2>
-<p>On iPhone, the first thing you see is what your life costs each month and each year. Below it are the totals for every category, and a new expense is one tap away.</p>
-</div>
+<div class="panel" role="img" aria-label="Example of payments found in a statement. Rent $1,800, internet $60, video streaming $17.99 and a magazine trial $9.99 are paid every month and chosen. Groceries and fuel are suggested as estimates."><div class="ui" aria-hidden="true" data-nosnippet><div class="review"><div class="rh"><strong>Choose what to add</strong><small>214 payments, Sep 1 – Nov 30, 2026</small></div><strong>Regular payments</strong><div class="rr"><i class="ck"></i><span>Rent<small>Every month, last on Nov 1</small></span><u>Home</u><b>$1,800</b></div><div class="rr"><i class="ck"></i><span>Internet<small>Every month, last on Nov 3</small></span><u>Bills</u><b>$60</b></div><div class="rr"><i class="ck"></i><span>Video streaming<small>Every month, last on Nov 21</small></span><u>Subscriptions</u><b>$17.99</b></div><div class="rr"><i class="ck"></i><span>Magazine trial<small>Every month, last on Nov 9</small></span><u>Subscriptions</u><b>$9.99</b></div><strong>Estimates</strong><div class="rr"><i class=""></i><span>Groceries<small>31 payments, average of 3 months</small></span><u>Home</u><b>~$600</b></div><div class="rr"><i class=""></i><span>Fuel<small>9 payments, average of 3 months</small></span><u>Car</u><b>~$160</b></div><div class="rf"><u>Cancel</u><u>Add 4 Expenses</u></div></div></div></div>
 </section>
 <section class="points">
-<div><h2>Yearly bills count every month</h2><p>Car insurance arrives once a year, but it costs you something every month. Evercost spreads yearly bills over twelve months, so the monthly total is the real one.</p></div>
-<div><h2>Any currency</h2><p>Pay for something in euros and the rest in dollars? Enter the rate once, and it’s included in your total.</p></div>
-<div><h2>Try life without it</h2><p>Leave any expense out of the total to see what cancelling it would save, then put it back.</p></div>
+<div><h2>Yearly bills count every month</h2><p>Car insurance arrives once a year, but it costs you something every month. Evercost spreads yearly bills over twelve months, so the monthly total is the real one.</p><p class="more"><a href="/features/yearly-bills/">About yearly bills</a></p></div>
+<div><h2>Estimates for costs that change</h2><p>Groceries and fuel are never the same twice. Add a rough amount and mark it as an estimate. It counts in the total and shows a ~ so you know it’s a guess.</p></div>
+<div><h2>See what’s coming</h2><p>A yearly bill shows how many days are left once it is less than three months away, so it doesn’t arrive as a surprise.</p></div>
+<div><h2>Any currency</h2><p>Pay for something in euros and the rest in dollars? Evercost converts it at the daily European Central Bank rate, or at a rate you set.</p></div>
+<div><h2>Try life without it</h2><p>Leave any expense out of the total to see what cancelling it would save, then put it back.</p><p class="more"><a href="/features/fixed-expenses/">About monthly and yearly totals</a></p></div>
+<div><h2>Take it with you</h2><p>Export your expenses as a PDF to print or share, as a CSV for a spreadsheet, or as a backup you can import again.</p></div>
+</section>
+<section class="found pocket" id="sync">
+<div>
+<h2>In sync on your Mac and iPhone</h2>
+<p>Add an expense on one device and it shows up on the others. Evercost syncs through your own iCloud account, so there is nothing to sign up for.</p>
+<p>Sync is optional. Leave it off, and your expenses stay on the device you entered them on.</p>
+</div>
+<div class="panel" role="img" aria-label="The setting in Evercost: Sync with iCloud is on, and everything is synced."><div class="ui" aria-hidden="true" data-nosnippet><div class="set"><p>Sync with iCloud<u></u></p><p class="ok"><svg class="ic s17 " viewBox="0 0 24 24"><path d="m17 15-5.5 5.5L9 18" /> <path d="M5.516 16.07A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 3.501 7.327" /></svg>Synced with iCloud at 9:41 AM</p></div></div></div>
+</section>
+<section class="start">
+<h2>New to fixed expenses?</h2>
+<div class="cards">
+<div><h3><a href="/fixed-expenses-calculator/">Fixed expenses calculator</a></h3><p>Add up monthly, weekly and yearly costs in your browser.</p></div>
+<div><h3><a href="/guides/fixed-expenses/">What are fixed expenses?</a></h3><p>A clear answer, with a list of examples to check yours against.</p></div>
+<div><h3><a href="/guides/fixed-vs-variable-expenses/">Fixed vs variable expenses</a></h3><p>The difference, and what to do with costs in between.</p></div>
+</div>
 </section>
 <section class="privacy" id="privacy">
 <h2>Your numbers stay with you</h2>
-<p>Evercost has no account, no ads and no tracking. Your expenses are saved on your device, and bank statements are read on your Mac. Category suggestions come from Apple Intelligence, on the Mac itself.</p>
+<p>Evercost has no account, no ads and no tracking. Your expenses are saved on your device, and in your own iCloud account if you turn on sync. Bank statements you drop on Evercost are read on your Mac, and Apple Intelligence makes its suggestions on the Mac itself. If you use other currencies, Evercost downloads the daily exchange rates from the European Central Bank. That request contains nothing about your expenses.</p>
+<p>AI assistants can’t see your expenses until you turn that on in Settings. After that, what an assistant reads is sent to the company behind it and stays in your chat history.</p>
 <p>This website sets no cookies and uses no analytics. It is hosted on GitHub Pages, which logs visitors’ IP addresses for security.</p>
 </section>
 </main>
-<footer>The Mac app needs macOS 15 or later. Category suggestions need macOS 26 and Apple Intelligence.</footer>
+<footer><div><h2>Features</h2><ul><li><a href="/features/fixed-expenses/">Monthly and yearly totals</a></li><li><a href="/features/yearly-bills/">Yearly bills</a></li><li><a href="/features/ai-assistants/">AI assistants</a></li></ul></div><div><h2>Guides</h2><ul><li><a href="/guides/fixed-expenses/">What are fixed expenses?</a></li><li><a href="/guides/fixed-vs-variable-expenses/">Fixed vs variable expenses</a></li></ul></div><div><h2>Tools</h2><ul><li><a href="/fixed-expenses-calculator/">Fixed expenses calculator</a></li></ul></div><div><h2>Evercost</h2><ul><li><a href="/">Home</a></li><li><a href="/support/">Support</a></li><li><a href="/#privacy">Privacy</a></li></ul></div><p>The Mac app needs macOS 15 or later. Suggestions from Apple Intelligence need macOS 26 and a Mac that supports it.</p></footer>
 </div>
-<script>
-// Put the App Store address in data-store and the button opens it.
-document.querySelectorAll('[data-store]').forEach(b=>b.onclick=()=>{
-  if(b.dataset.store)location.href=b.dataset.store;
-  else document.getElementById('note').textContent='Not on the App Store yet. Check back soon.';
-});
-</script>
+<script src="/site.js?v=9d272ebc"></script>
 </body>
 </html>
