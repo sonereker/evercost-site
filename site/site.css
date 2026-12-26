@@ -91,7 +91,7 @@ th,td{text-align:left;vertical-align:top;padding:11px 16px 11px 0;border-bottom:
 .stage:not(.pair) .er{height:50px}.stage:not(.pair) .er span{display:grid;grid-template-columns:auto 1fr;gap:2px 8px}.stage:not(.pair) .er i{justify-self:start;padding-block:1px}
 .stage:not(.pair) .er{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;align-content:center;gap:0 12px}.stage:not(.pair) .er em{grid-row:2;width:auto;font-size:13px}.stage:not(.pair) .er b{grid-area:1/2/3/3;min-width:0}.stage:not(.pair) .er u{margin-right:0}
 .with-sheet .win{max-height:none;padding:12px;background:light-dark(#d9d9db,#111)}.with-sheet :is(.list,.veil){display:none}.with-sheet .setup{position:static;translate:none;width:100%;padding:18px;border-radius:16px}
-.review .rr{padding-inline:16px}.panel .review>strong,.review .rh{padding-inline:16px}
+.review .rr{padding-inline:16px}.panel .review>strong,.review .rh{padding-inline:16px}.panel .pl{margin-inline:16px}
 .page>.cards{grid-template-columns:1fr;margin-top:32px}
 }
 .pair{position:relative}.pair .ui{--u:min(1px,100cqw/1340)}.pair .win{margin-inline:calc(var(--u)*52) 0}

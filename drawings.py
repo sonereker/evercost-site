@@ -142,6 +142,15 @@ def statement(label):
         + '<div class="rf"><u>Cancel</u><u>Add 4 Expenses</u></div></div>', "panel")
 
 
+def paste(label):
+    """What "Paste a list" makes of a few lines of text."""
+    lines = "".join(f"<span>{line}</span>" for line in ("Rent 1800", "Internet 60 monthly", "Gym 39.50", "Car insurance 1240 a year, January"))
+    found = [("Rent", "Monthly", 1800), ("Internet", "Monthly", 60), ("Gym", "Monthly", 39.5), ("Car insurance", "Yearly, Jan", 1240)]
+    rows = "".join(f'<div class="rr"><i class="ck"></i><span>{name}<small>{when}</small></span><b>{exact(amount)}</b></div>' for name, when, amount in found)
+    return picture(label, f'<div class="review"><div class="rh"><strong>Paste a list</strong><small>From an assistant, Notes or a message.</small></div>'
+                   f'<div class="pl">{lines}</div><strong>{len(found)} expenses found</strong>{rows}</div>', "panel")
+
+
 def screenshot(name, kind, width, height):
     """A picture of the app, with its own version for dark mode."""
     return (f'<picture><source srcset="{{{{file {name}-dark.webp}}}}" media="(prefers-color-scheme:dark)">'
@@ -151,7 +160,7 @@ def screenshot(name, kind, width, height):
 def both(label):
     """The Mac window with the iPhone beside it, on one background."""
     mac = f'<div class="ui"><div class="win">{screenshot("mac", "shot", 1920, 1400)}</div></div>'
-    iphone = f'<div class="phone"><div class="ui">{screenshot("iphone", "scr", 780, 1688)}<div class="soon">Coming soon</div></div></div>'
+    iphone = f'<div class="phone"><div class="ui">{screenshot("iphone", "scr", 780, 1688)}</div></div>'
     return f'<div class="stage pair" role="img" aria-label="{label}">{mac}{iphone}</div>'
 
 
@@ -169,5 +178,5 @@ def money(label):
 
 def draw(match):
     name, label = match[1], match[2]
-    drawings = {"statement": statement, "ipad": ipad, "money": money, "both": both}
+    drawings = {"statement": statement, "ipad": ipad, "paste": paste, "money": money, "both": both}
     return drawings[name](label) if name in drawings else window(name, label)

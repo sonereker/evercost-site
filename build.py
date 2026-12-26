@@ -82,7 +82,7 @@ def footer(pages):
     return (
         "<footer>" + links("Features", inside("features")) + links("Guides", inside("guides")) + links("Tools", tools)
         + '<div><h2>Evercost</h2><ul><li><a href="/">Home</a></li><li><a href="/support/">Support</a></li><li><a href="/privacy/">Privacy</a></li></ul></div>'
-        + "<p>The Mac app needs macOS 15 or later. Suggestions from Apple Intelligence need macOS 26 and a Mac that supports it.</p></footer>"
+        + "<p>Evercost needs macOS 15, iOS 18 or iPadOS 18, or later. Suggestions from Apple Intelligence need version 26 and a device that supports it.</p></footer>"
     )
 
 
