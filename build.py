@@ -100,7 +100,7 @@ def article(page, pages, buttons):
         out.append(f'<p class="date">Updated <time datetime="{page["updated"]}">{names[month - 1]} {day}, {year}</time></p>')
     out.append(page["body"].strip())
     if "app" in page:
-        out.append(f'<section class="app"><h2>Evercost for Mac and iPhone</h2><p>{page["app"]}</p>\n{buttons}</section>')
+        out.append(f'<section class="app"><h2>Evercost for Mac, iPhone and iPad</h2><p>{page["app"]}</p>\n{buttons}</section>')
     if "related" in page:
         chosen = [by_url[url] for url in page["related"].split()]
         out.append(f'<section class="next"><h2 class="hide">Read next</h2>{cards(chosen, "h3")}</section>')
@@ -141,7 +141,7 @@ def render(page, pages, buttons):
 <meta property="og:image" content="{HOME}/preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Evercost on the Mac and on iPhone with a list of fixed expenses and their monthly total">
+<meta property="og:image:alt" content="Evercost on the Mac and on iPhone with a list of fixed expenses, their monthly total and what is left of the income">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="color-scheme" content="light dark">
 <link rel="stylesheet" href="{versioned("site.css")}">

@@ -5,6 +5,7 @@ from pathlib import Path
 ICONS = Path(__file__).parent / "icons"
 CATEGORIES = [("Home", "house"), ("Bills", "receipt-text"), ("Car", "car"), ("Health", "heart-pulse"),
               ("Subscriptions", "circle-play"), ("Work", "briefcase")]
+INCOME = 3600
 # Name, category, amount, times a year, when, countdown, is an estimate
 EXPENSES = [
     ("Rent", "Home", 1800, 12, "", "", False),
@@ -12,7 +13,7 @@ EXPENSES = [
     ("Electricity", "Bills", 85, 12, "", "", True),
     ("Internet", "Bills", 60, 12, "", "", False),
     ("Fuel", "Car", 160, 12, "", "", True),
-    ("Car insurance", "Car", 1240, 1, "Jan 19", "In 25 days", False),
+    ("Car insurance", "Car", 1240, 1, "Jan 19", "In 24 days", False),
     ("Gym", "Health", 39.5, 12, "", "", False),
     ("Music", "Subscriptions", 11.99, 12, "", "", False),
     ("Accountant", "Work", 900, 1, "Apr, Oct", "", False),
@@ -46,8 +47,8 @@ VIEWS = {
 
 
 def sidebar(view):
-    def row(title, name, total, chosen=False):
-        return f'<div class="sr{" on" if chosen else ""}">{icon(name, 17)}<span>{title}</span><em>{whole(total)}</em></div>'
+    def row(title, name, total, chosen=False, kind=""):
+        return f'<div class="sr{" on" if chosen else ""}">{icon(name, 17, kind)}<span>{title}</span><em>{whole(total)}</em></div>'
 
     out = ['<div class="side"><div class="lights"><i></i><i></i><i></i></div>']
     for key, (title, name, test) in VIEWS.items():
@@ -55,7 +56,7 @@ def sidebar(view):
         out.append(row(title, name, total if key == "yearly" else total / 12, key == view))
     out.append(f'<div class="sh"><span>Categories</span>{icon("plus", 16)}</div>')
     for title, name in CATEGORIES:
-        out.append(row(title, name, yearly(e for e in EXPENSES if e[1] == title) / 12))
+        out.append(row(title, name, yearly(e for e in EXPENSES if e[1] == title) / 12, kind="c-" + name))
     out.append(f'<div class="tip">{icon("lightbulb", 15)}<div>Let Claude or ChatGPT add expenses for you.<u>Connect…</u></div>{icon("x", 12)}</div></div>')
     return "".join(out)
 
@@ -68,17 +69,37 @@ def expense_row(e, view):
     return f'<div class="er"><span>{name}{pill}</span><em>{timing}</em>{price}</div>'
 
 
+def share_bar(expenses, space, has_left=False):
+    """A color for each category, largest first. The small ones keep 6 points, like in the app."""
+    parts = sorted(((yearly(e for e in expenses if e[1] == title) / 12, name) for title, name in CATEGORIES), reverse=True)
+    parts = [part for part in parts if part[0]]
+    left = (space - 2) * (1 - yearly(EXPENSES) / 12 / INCOME) + 2 if has_left else 0
+    space -= left + 2 * (len(parts) - 1)
+    large = len(parts)
+    while parts[large - 1][0] / sum(p[0] for p in parts[:large]) * (space - 6 * (len(parts) - large)) < 6:
+        large -= 1
+    free, most = space - 6 * (len(parts) - large), sum(p[0] for p in parts[:large])
+    widths = [amount / most * free if n < large else 6 for n, (amount, _) in enumerate(parts)]
+    inside = "".join(f'<i class="b-{name}" style="flex-grow:{width:.0f}"></i>' for width, (_, name) in zip(widths, parts))
+    return f'<div class="sb">{inside}{f"""<i style="flex-grow:{left - 2:.0f}"></i>""" if left else ""}</div>'
+
+
+def left_line():
+    return f'<div class="lf"><span><strong>{whole(INCOME - int(yearly(EXPENSES) / 12 + .5))}</strong> left</span><em>of {whole(INCOME)} a month</em></div>'
+
+
 def expense_list(view):
     title, _, test = VIEWS[view]
     shown = [e for e in EXPENSES if test(e)]
     total, in_year = yearly(shown), view == "yearly"
     first, second = (f"{whole(total)}</b> a year", f"{whole(total / 12)} a month") if in_year else (f"{whole(total / 12)}</b> a month", f"{whole(total)} a year")
-    out = [f'<div class="list"><div class="lh"><div class="lt"><strong>{title}</strong><small>{len(shown)} expenses</small></div><div><div><b>{first}</div><small>{second}</small></div></div>']
+    out = [f'<div class="list"><div class="lh"><div class="lt"><strong>{title}</strong><small>{len(shown)} expenses</small></div><div><div><b>{first}</div><small>{second}</small></div></div>', share_bar(shown, 648, view == "all")]
+    if view == "all": out.append(left_line())
     for category, name in CATEGORIES:
         inside = sorted((e for e in shown if e[1] == category), key=lambda e: -e[2] * e[3])
         if not inside: continue
         cost = f"{whole(yearly(inside))} a year" if in_year else f"{whole(yearly(inside) / 12)} a month"
-        out.append(f'<div class="gh">{icon(name, 19)}<strong>{category}</strong><em>{cost}</em></div>')
+        out.append(f'<div class="gh">{icon(name, 19, "c-" + name)}<strong>{category}</strong><em>{cost}</em></div>')
         out += [expense_row(e, view) for e in inside]
     return "".join(out) + "</div>"
 
@@ -121,33 +142,32 @@ def statement(label):
         + '<div class="rf"><u>Cancel</u><u>Add 4 Expenses</u></div></div>', "panel")
 
 
-def settings(label):
-    return picture(label, '<div class="set"><p>Sync with iCloud<u></u></p><p class="ok">'
-                   f'{icon("cloud-check", 17)}Synced with iCloud at 9:41 AM</p></div>', "panel")
+def screenshot(name, kind, width, height):
+    """A picture of the app, with its own version for dark mode."""
+    return (f'<picture><source srcset="{{{{file {name}-dark.webp}}}}" media="(prefers-color-scheme:dark)">'
+            f'<img class="{kind}" src="{{{{file {name}.webp}}}}" alt="" width="{width}" height="{height}"></picture>')
 
 
 def both(label):
-    """The Mac window with the iPhone beside it, on one background. The screenshot is light, so dark mode shows the drawing."""
-    mac = window("all", "").split(">", 1)[1].removesuffix("</div>")
-    mac = mac.replace('<div class="win">', '<div class="win"><img class="shot" src="{{file mac.webp}}" alt="" width="1920" height="1400">')
-    return f'<div class="stage pair" role="img" aria-label="{label}">{mac}{phone("").replace(' role="img" aria-label=""', "")}</div>'
+    """The Mac window with the iPhone beside it, on one background."""
+    mac = f'<div class="ui"><div class="win">{screenshot("mac", "shot", 1920, 1400)}</div></div>'
+    iphone = f'<div class="phone"><div class="ui">{screenshot("iphone", "scr", 780, 1688)}<div class="soon">Coming soon</div></div></div>'
+    return f'<div class="stage pair" role="img" aria-label="{label}">{mac}{iphone}</div>'
 
 
-def phone(label):
-    total = yearly(EXPENSES)
-    out = ['<div class="scr"><div class="clock">9:41</div>',
-           f'<div class="pt"><div><b>{whole(total / 12)}</b><small>a month, {whole(total)} a year</small></div><i>{icon("plus", 27)}</i></div>',
-           '<div class="seg">' + "".join(f"<u>{name}</u>" for name in ("All", "Monthly", "Yearly", "Estimates")) + "</div>"]
-    for category, name in CATEGORIES[:4]:
-        inside = sorted((e for e in EXPENSES if e[1] == category), key=lambda e: -e[2] * e[3])
-        out.append(f'<div class="pg">{icon(name, 24)}<strong>{category}</strong><em>{whole(yearly(inside) / 12)}</em></div>')
-        for title, _, amount, times, when, _, estimate in inside:
-            due = "" if times == 12 else f"<small>Yearly, {when}</small>"
-            out.append(f'<div class="pr"><span>{title}{due}</span><b>{"~" * estimate}{exact(amount)}</b></div>')
-    return picture(label, "".join(out) + '<div class="soon">Coming soon</div></div>', "phone")
+def ipad(label):
+    return f'<div class="ipad" role="img" aria-label="{label}">{screenshot("ipad", "", 1600, 1103)}</div>'
+
+
+def money(label):
+    """The color bar on its own, with the categories it stands for."""
+    total = yearly(EXPENSES) / 12
+    rows = "".join(f'<div class="mr">{icon(name, 19, "c-" + name)}<span>{title}</span><b>{whole(yearly(e for e in EXPENSES if e[1] == title) / 12)}</b></div>'
+                   for title, name in CATEGORIES)
+    return picture(label, f'<div class="set money"><div class="lh"><div class="lt"><b>{whole(total)}</b> a month</div></div>{share_bar(EXPENSES, 500, True)}{left_line()}{rows}</div>', "panel")
 
 
 def draw(match):
     name, label = match[1], match[2]
-    drawings = {"statement": statement, "phone": phone, "settings": settings, "both": both}
+    drawings = {"statement": statement, "ipad": ipad, "money": money, "both": both}
     return drawings[name](label) if name in drawings else window(name, label)
