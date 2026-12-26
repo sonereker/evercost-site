@@ -2,7 +2,7 @@ title: Fill in your expenses with Claude or ChatGPT, over MCP | Evercost
 name: AI assistants
 heading: Let Claude or ChatGPT fill in your expenses
 order: 13
-updated: 2026-12-25
+updated: 2026-12-26
 summary: Claude, ChatGPT and others can add your expenses and keep them up to date.
 description: Connect Claude, Claude Code or ChatGPT to Evercost over MCP. Give it your notes or a statement, and it adds your fixed expenses for you. Off by default.
 intro: Give your assistant some notes, a spreadsheet or a bank statement, and it adds the expenses to Evercost for you. It works on the Mac, through MCP, the open standard that lets assistants use apps.
@@ -43,9 +43,10 @@ related: /features/fixed-expenses/ /guides/fixed-expenses/
 <h3>Claude Code</h3>
 <p>Click “Copy for Claude Code”, paste the command into Terminal and press Return.</p>
 <h3>ChatGPT</h3>
-<p>Click “Copy for ChatGPT”. In the ChatGPT app for Mac, open Settings, choose “MCP servers”, then “Add server”. Name it Evercost, choose STDIO and enter the command you copied. Save it and choose “Restart”. <a href="https://learn.chatgpt.com/docs/extend/mcp">OpenAI’s guide</a> has the details.</p>
+<p>Click “Copy for ChatGPT”, paste the command into Terminal and press Return. Then reopen the ChatGPT app for Mac. The command needs Codex, OpenAI’s command line tool, which shares its settings with the ChatGPT app.</p>
+<p>If you don’t have Codex, open Evercost’s Settings and click “Copy Command” next to “Other assistants”. In the ChatGPT app, open Settings, choose “MCP servers”, then “Add server”. Name it Evercost, choose STDIO and enter the command. Save it and choose “Restart”. <a href="https://learn.chatgpt.com/docs/extend/mcp">OpenAI’s guide</a> has the details.</p>
 <h3>Other assistants</h3>
-<p>Any assistant on your Mac that can start a local MCP server can use the same command. Assistants that only run on a website can’t reach Evercost.</p>
+<p>Any assistant on your Mac that can start a local MCP server can use Evercost. Copy the command next to “Other assistants” in Evercost’s Settings. Assistants that only run on a website can’t reach Evercost.</p>
 
 <h2>Privacy</h2>
 <p>Access is off until you turn it on, and you can turn it off again in Settings. While it is on, what an assistant reads from Evercost is sent to the company behind it and stays in your chat history, like anything else you tell it. The same goes for a statement or spreadsheet you give it.</p>
