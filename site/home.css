@@ -1,7 +1,7 @@
 :root{--field:light-dark(#eceef0,#101011)}
 .hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px 56px;align-items:start;padding-block:36px 48px}
 .hero h1{font-size:clamp(36px,5.8vw,68px);max-width:11ch}
-.hero>div{padding-top:calc(clamp(36px,5.8vw,68px)*.19 - 8px)}.hero p{margin:0}.hero .get button{position:relative;min-height:46px;padding:0 18px 0 15px;font-size:16px;gap:8px}.hero .price{margin:20px 0 0}.hero .get{margin-top:14px;gap:10px}.hero .note{min-height:1.5em;margin:6px 0 -30px}
+.hero>div{padding-top:calc(clamp(36px,5.8vw,68px)*.19 - 8px)}.hero p{margin:0}.hero .get button{position:relative;min-height:46px;padding:0 18px 0 15px;font-size:16px;gap:8px}.hero .price{margin:24px 0 0}.hero .get{margin-top:22px;gap:10px}.hero .note{min-height:1.5em;margin:6px 0 -30px}
 .wide{width:100vw;margin-left:calc(50% - 50vw);background:var(--field)}
 .tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 24px;padding-bottom:28px}
 .tabs button{padding:12px 0 0;border:0;border-top:2px solid var(--line);background:none;color:var(--dim);font:inherit;font-size:15px;line-height:1.45;text-align:left;cursor:pointer;align-self:stretch;display:flex;flex-direction:column}
