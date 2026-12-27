@@ -1,85 +1,93 @@
-title: Evercost: know your fixed expenses, monthly and yearly
+title: Evercost: track your fixed expenses and subscriptions
 name: Evercost
 order: 0
-updated: 2026-12-26
-description: Evercost adds up your rent, bills, insurance and subscriptions into one monthly and yearly total. Fill it in yourself, or let Claude or ChatGPT do it.
+updated: 2026-12-27
+description: Track everything you pay every month or year: rent, bills, insurance and the subscriptions you forgot about. On your Mac, iPhone and iPad.
 ---
 <section class="hero">
 <h1>What your life costs before you spend anything</h1>
-<p>Evercost adds up your fixed expenses: rent, bills, insurance, subscriptions and everything else you pay every month or every year. Fill it in yourself, or let Claude or ChatGPT do it for you. iCloud keeps it in sync on your Mac, iPhone and iPad.</p>
+<p>Track everything you pay every month or every year: rent, bills, insurance, and the subscriptions you forgot about. Evercost adds it up on your Mac, iPhone and iPad.</p>
 {{buttons}}
 </section>
 <div class="shots">
 {{draw both: Evercost on the Mac and on iPhone, with the same example expenses: $2,370 a month and $28,438 a year in total, $1,230 left of an income of $3,600, a color bar, and totals for Home, Bills, Car, Health, Subscriptions and Work.}}
 </div>
-<section class="found lead" id="ai">
+<section class="found" id="subscriptions">
+<div>
+<h2>Find the subscriptions you forgot</h2>
+<p>An old trial or an app you stopped using can keep charging you for years. Give Evercost a few months of bank statements, as PDF or CSV, and it finds the payments that keep coming back. You choose which to add.</p>
+<p>Drop the file on your Mac, or share it from Mail, Files or your bank’s app. It’s read on your device and never uploaded.</p>
+</div>
+{{draw statement: Example of payments found in a statement. Rent $1,800, internet $60, video streaming $17.99 and a magazine trial $9.99 are paid every month and chosen. Groceries and fuel are suggested as estimates.}}
+</section>
+<section class="found pocket" id="hours">
+<div>
+<h2>See costs as hours of work</h2>
+<p>Add your income, then click or tap the total. Every cost turns into the time you work for it: a rent of $1,800 becomes 87 hours a month.</p>
+<p>Evercost counts 40 hours a week, or the hours you enter.</p>
+</div>
+{{draw work: Example expenses as hours of work, with an income of $3,600 a month: 114 hours out of 173 a month, and 59 hours left for everything else. Rent takes 87 hours, fuel about 7.7, car insurance 5, the gym 1.9 and music 35 minutes.}}
+</section>
+<section class="found pocket" id="categories">
+<div>
+<h2>A page for each category</h2>
+<p>Open a category to see what it costs you a month and a year, and how much of the total it takes.</p>
+<p>Small amounts look different over a year. $263 a month for the car is $3,160.</p>
+</div>
+{{draw category: Example of the page for the category Car: $263 a month and $3,160 a year, with its part of the color bar highlighted. Fuel is about $160 a month, and car insurance is $1,240 a year, due in 23 days.}}
+</section>
+<section class="found pocket" id="ai">
 <div>
 <h2>Let your AI assistant fill it in</h2>
-<p>Give Claude or ChatGPT your notes, a spreadsheet or a bank statement. It adds each expense to Evercost on your Mac, with its category, due date and currency, and you see the total grow.</p>
-<p>It can also answer questions about your expenses, and change or delete them. Evercost asks you before anything is deleted.</p>
-<p>Assistants connect through MCP and only after you turn it on. What an assistant reads is sent to the company behind it.</p>
+<p>Give Claude or ChatGPT your notes or a spreadsheet, and it adds each expense to Evercost on your Mac. It can also answer questions about them.</p>
+<p>This works only after you turn it on. What an assistant reads is sent to the company behind it.</p>
 <p class="more"><a href="/features/ai-assistants/">How to connect Claude or ChatGPT</a></p>
 </div>
 <div class="sheet" role="img" aria-label="Example chat. You: here are my notes, add everything I pay every month or year to Evercost. Rent 1800, internet 60, gym 39.50, electricity around 85, car insurance 1240 every January 19. The assistant adds the five expenses and answers that they cost $2,088 a month."><div class="chat" aria-hidden="true"><div class="say">Here are my notes. Add everything I pay every month or year to Evercost.<span>Rent 1800, internet 60, gym 39.50, electricity around 85, car insurance 1240 every Jan 19</span></div><div class="did">I added five expenses to Evercost:<div class="rows"><div class="fr"><span>Rent</span><em>Monthly</em><b>$1,800</b></div><div class="fr"><span>Internet</span><em>Monthly</em><b>$60</b></div><div class="fr"><span>Gym</span><em>Monthly</em><b>$39.50</b></div><div class="fr"><span>Electricity</span><em>Estimate</em><b>~$85</b></div><div class="fr"><span>Car insurance</span><em>Yearly, Jan 19</em><b>$1,240</b></div></div>Together they cost $2,088 a month. Electricity is an estimate, because you said “around”.</div></div></div>
 </section>
-<section class="found">
-<div>
-<h2>Or share a bank statement</h2>
-<p>Drop a few months of statements on Evercost, or choose them on your iPhone or iPad, as PDF or CSV. Evercost finds the payments that keep coming back, and you choose which to add. That includes the ones you forgot, like an old trial.</p>
-<p>You can also share a PDF with Evercost straight from Mail, Files, Preview or your bank’s app. Choose Share, then Evercost, and it opens with the payments it found.</p>
-<p>The file is read on your device and never uploaded. With Apple Intelligence, Evercost also suggests categories and monthly estimates for costs such as groceries and fuel.</p>
-</div>
-{{draw statement: Example of payments found in a statement. Rent $1,800, internet $60, video streaming $17.99 and a magazine trial $9.99 are paid every month and chosen. Groceries and fuel are suggested as estimates.}}
-</section>
 <section class="found pocket" id="paste">
 <div>
 <h2>Paste a list on iPhone and iPad</h2>
-<p>If your expenses are already in Notes, a message or a chat with an assistant, copy them and paste them into Evercost. One line for each expense is enough, with a name and an amount.</p>
-<p>Evercost turns the lines into expenses, and you check them before they’re added.</p>
+<p>Copy your expenses from Notes, a message or a chat, one on each line. Evercost turns them into expenses, and you check them before they’re added.</p>
 </div>
 {{draw paste: Example of a pasted list. Rent 1800, internet 60 monthly, gym 39.50 and car insurance 1240 a year become four expenses to add.}}
 </section>
 <section class="found pocket" id="income">
 <div>
 <h2>See where it goes, and what’s left</h2>
-<p>Every category has a color. The bar above the list shows how much each one takes, and a click or tap on a color brings you to that category.</p>
-<p>Add your monthly income, and you also see what’s left after your fixed expenses. It’s optional, and it can be in another currency.</p>
+<p>Every category has a color, and the bar shows how much each one takes. Add your income to see what’s left after your fixed expenses.</p>
 </div>
 {{draw money: Example of the color bar. $2,370 a month: Home $1,835, Bills $145, Car $263, Health $40, Subscriptions $12 and Work $75. $1,230 is left of $3,600 a month.}}
 </section>
-<section class="points">
-<div><h2>Yearly bills count every month</h2><p>Car insurance arrives once a year, but it costs you something every month. Evercost spreads yearly bills over twelve months, so the monthly total is the real one.</p><p class="more"><a href="/features/yearly-bills/">About yearly bills</a></p></div>
-<div><h2>Estimates for costs that change</h2><p>Groceries and fuel are never the same twice. Add a rough amount and mark it as an estimate. It counts in the total and shows a ~ so you know it’s a guess.</p></div>
-<div><h2>See what’s coming</h2><p>A yearly bill shows how many days are left once it is less than three months away, so it doesn’t arrive as a surprise.</p></div>
-<div><h2>Any currency</h2><p>Pay for something in euros and the rest in dollars? Evercost converts it at the daily European Central Bank rate, or at a rate you set.</p></div>
-<div><h2>Try life without it</h2><p>Leave any expense out of the total to see what cancelling it would save, then put it back.</p><p class="more"><a href="/features/fixed-expenses/">About monthly and yearly totals</a></p></div>
-<div><h2>Take it with you</h2><p>Export your expenses as a PDF to print or share, as a CSV for a spreadsheet, or as a backup you can import again.</p></div>
+<section class="found pocket" id="search">
+<div>
+<h2>Find any expense on your Mac</h2>
+<p>Press ⌘F and type. Search looks through names, notes and categories, and adds up what it finds.</p>
+</div>
+{{draw search: Example of a search for insurance: two expenses, $138 a month and $1,660 a year. Home insurance is $420, and car insurance is $1,240.}}
+</section>
+<section class="found pocket" id="keyboard">
+<div>
+<h2>Use it from the keyboard on your Mac</h2>
+<p>Go through the whole list, open an expense or add one without touching the mouse.</p>
+</div>
+<dl class="keys"><div><dt><span class="hide">Up and down arrows</span><kbd aria-hidden="true">↑</kbd><kbd aria-hidden="true">↓</kbd></dt><dd>Move through categories and expenses</dd></div><div><dt><span class="hide">Left and right arrows</span><kbd aria-hidden="true">←</kbd><kbd aria-hidden="true">→</kbd></dt><dd>Close or open a category</dd></div><div><dt><span class="hide">Option with the left or right arrow</span><kbd aria-hidden="true">⌥</kbd><kbd aria-hidden="true">←</kbd><kbd aria-hidden="true">→</kbd></dt><dd>Close or open all categories</dd></div><div><dt><span class="hide">Return</span><kbd aria-hidden="true">↩</kbd></dt><dd>Open an expense, or a category’s page</dd></div><div><dt><span class="hide">Command F</span><kbd aria-hidden="true">⌘</kbd><kbd aria-hidden="true">F</kbd></dt><dd>Search</dd></div><div><dt><span class="hide">Command N</span><kbd aria-hidden="true">⌘</kbd><kbd aria-hidden="true">N</kbd></dt><dd>New expense</dd></div><div><dt><span class="hide">Command 1, 2 or 3</span><kbd aria-hidden="true">⌘</kbd><kbd aria-hidden="true">1</kbd><kbd aria-hidden="true">2</kbd><kbd aria-hidden="true">3</kbd></dt><dd>All, Monthly or Yearly</dd></div></dl>
+</section>
+<section class="points four">
+<div><h2>Yearly bills count every month</h2><p>Evercost spreads them over twelve months, and shows the days left when one is coming up.</p><p class="more"><a href="/features/yearly-bills/">About yearly bills</a></p></div>
+<div><h2>Estimates for costs that change</h2><p>Add a rough amount for groceries or fuel. It counts in the total and shows a ~ so you know it’s a guess.</p></div>
+<div><h2>Any currency</h2><p>Evercost converts it at the daily European Central Bank rate, or at a rate you set.</p></div>
+<div><h2>Try life without it</h2><p>Leave an expense out of the total to see what cancelling it would save, then put it back.</p></div>
 </section>
 <section class="found pocket" id="sync">
 <div>
 <h2>On your Mac, iPhone and iPad</h2>
-<p>The list, the colors and the totals are the same everywhere. On iPhone and iPad you can also close the categories you don’t need to see.</p>
-<p>Add an expense on one device and it shows up on the others. Evercost syncs through your own iCloud account, so there is nothing to sign up for.</p>
-<p>Sync is optional. Leave it off, and your expenses stay on the device you entered them on.</p>
+<p>Add an expense on one device and it shows up on the others, through your own iCloud account. Sync is optional, and there is nothing to sign up for.</p>
+<p>In English, German, Spanish, French, Brazilian Portuguese, Turkish, Japanese and Simplified Chinese.</p>
 </div>
 {{draw ipad: Evercost on iPad, with the same example expenses, categories in color and $1,230 left of $3,600 a month.}}
 </section>
-<section class="speaks" id="languages">
-<h2>In your language</h2>
-<p>Evercost comes in eight languages. It follows the language of your device, or you can choose another one in Settings.</p>
-<ul><li lang="en">English</li><li lang="de">Deutsch</li><li lang="es">Español</li><li lang="fr">Français</li><li lang="pt-BR">Português (Brasil)</li><li lang="tr">Türkçe</li><li lang="ja">日本語</li><li lang="zh-Hans">简体中文</li></ul>
-</section>
-<section class="start">
-<h2>New to fixed expenses?</h2>
-<div class="cards">
-<div><h3><a href="/fixed-expenses-calculator/">Fixed expenses calculator</a></h3><p>Add up monthly, weekly and yearly costs in your browser.</p></div>
-<div><h3><a href="/guides/fixed-expenses/">What are fixed expenses?</a></h3><p>A clear answer, with a list of examples to check yours against.</p></div>
-<div><h3><a href="/guides/fixed-vs-variable-expenses/">Fixed vs variable expenses</a></h3><p>The difference, and what to do with costs in between.</p></div>
-</div>
-</section>
 <section class="privacy" id="privacy">
 <h2>Your numbers stay with you</h2>
-<p>Evercost has no account, no ads and no tracking. Your expenses and your income are saved on your device, and in your own iCloud account if you turn on sync. Bank statements you add are read on your device, and Apple Intelligence makes its suggestions there too. If you use other currencies, Evercost downloads the daily exchange rates from the European Central Bank. That request contains nothing about your expenses.</p>
-<p>AI assistants can’t see your expenses until you turn that on in Settings. After that, what an assistant reads is sent to the company behind it and stays in your chat history.</p>
-<p>This website sets no cookies and uses no analytics. It is hosted on GitHub Pages, which logs visitors’ IP addresses for security. The <a href="/privacy/">privacy policy</a> has the details.</p>
+<p>Evercost has no account, no ads and no analytics. Your expenses and your income are saved on your device, and in your own iCloud account if you turn on sync. The <a href="/privacy/">privacy policy</a> has the details.</p>
 </section>
