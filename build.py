@@ -6,7 +6,7 @@ import json
 import re
 from pathlib import Path
 
-from drawings import draw
+from drawings import demo, demo_data, draw
 
 ROOT = Path(__file__).parent
 SITE, CONTENT = ROOT / "site", ROOT / "content"
@@ -109,12 +109,18 @@ def article(page, pages, buttons):
 
 def render(page, pages, buttons):
     chosen = [p for p in pages if p["section"] == page["section"] and p is not page]
-    page = {**page, "body": page["body"].replace("{{buttons}}", buttons)}
+    is_home = page["url"] == "/"
+    if is_home:
+        # The price has its own place above the buttons here, which leaves room for all three in one row.
+        buttons = re.sub(r'<p class="price">.*?</p>\n', "", buttons).replace("<span>Get for ", '<span><span class="hide">Get for </span>')
+    page = {**page, "body": page["body"].replace("{{buttons}}", buttons).replace("{{demo}}", demo())}
+    styles = f'\n<link rel="stylesheet" href="{versioned("home.css")}">' if is_home else ""
+    scripts = f'<script type="application/json" id="demo-data">{json.dumps(demo_data())}</script>\n<script src="{versioned("home.js")}"></script>\n' if is_home else ""
     if "{{cards}}" in page["body"]:
         page["body"] = page["body"].replace("{{cards}}", cards(chosen))
     page["body"] = re.sub(r"\{\{draw (\w+): (.*?)\}\}", draw, page["body"])
     page["body"] = re.sub(r"\{\{file (\S+)\}\}", lambda m: versioned(m[1]), page["body"])
-    main = f'<main>\n{page["body"].strip()}\n</main>' if page["url"] == "/" else article(page, pages, buttons)
+    main = f'<main>\n{page["body"].strip()}\n</main>' if is_home else article(page, pages, buttons)
     title, description = html.escape(page["title"]), html.escape(page["description"])
 
     def menu(url, name):
@@ -145,7 +151,7 @@ def render(page, pages, buttons):
 <meta name="twitter:card" content="summary_large_image">
 <meta name="color-scheme" content="light dark">
 <link rel="stylesheet" href="{versioned("site.css")}">
-<link rel="stylesheet" href="{versioned("app.css")}">
+<link rel="stylesheet" href="{versioned("app.css")}">{styles}
 {data(page, pages)}
 </head>
 <body>
@@ -157,7 +163,7 @@ def render(page, pages, buttons):
 {main}
 {footer(pages)}
 </div>
-<script src="{versioned("site.js")}"></script>
+{scripts}<script src="{versioned("site.js")}"></script>
 </body>
 </html>
 """
