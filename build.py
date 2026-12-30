@@ -82,7 +82,7 @@ def footer(pages):
     return (
         "<footer>" + links("Features", inside("features")) + links("Guides", inside("guides")) + links("Tools", tools)
         + '<div><h2>Evercost</h2><ul><li><a href="/">Home</a></li><li><a href="/support/">Support</a></li><li><a href="/privacy/">Privacy</a></li></ul></div>'
-        + "<p>Evercost needs macOS 15, iOS 18, iPadOS 18 or Android 10, or later. Suggestions from Apple Intelligence need version 26 and a device that supports it.</p></footer>"
+        + "<p>Evercost needs macOS 15, iOS 18 or iPadOS 18, or later. Suggestions from Apple Intelligence need version 26 and a device that supports it.</p></footer>"
     )
 
 
@@ -100,7 +100,7 @@ def article(page, pages, buttons):
         out.append(f'<p class="date">Updated <time datetime="{page["updated"]}">{names[month - 1]} {day}, {year}</time></p>')
     out.append(page["body"].strip())
     if "app" in page:
-        out.append(f'<section class="app"><h2>Evercost for Mac, iPhone, iPad and Android</h2><p>{page["app"]}</p>\n{buttons}</section>')
+        out.append(f'<section class="app"><h2>Evercost for Mac, iPhone and iPad</h2><p>{page["app"]}</p>\n{buttons}</section>')
     if "related" in page:
         chosen = [by_url[url] for url in page["related"].split()]
         out.append(f'<section class="next"><h2 class="hide">Read next</h2>{cards(chosen, "h3")}</section>')

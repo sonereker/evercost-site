@@ -168,12 +168,6 @@ def devices(label):
             f'<div class="phone">{screenshot("iphone", "scr", 780, 1688)}</div></div>')
 
 
-def androids(label):
-    """The Android tablet with the phone in front of it."""
-    return (f'<div class="duo android" role="img" aria-label="{label}"><div class="ipad">{screenshot("android-tablet", "", 1600, 1000)}</div>'
-            f'<div class="phone">{screenshot("android-phone", "scr", 780, 1734)}</div></div>')
-
-
 def demo():
     """The first look of the window on the homepage, which site/home.js takes over."""
     return f'{sidebar("all")}{expense_list("all")}{TOOLS}'
@@ -186,5 +180,5 @@ def demo_data():
 
 def draw(match):
     name, label = match[1], match[2]
-    drawings = {"statement": statement, "devices": devices, "androids": androids}
+    drawings = {"statement": statement, "devices": devices}
     return drawings[name](label) if name in drawings else window(name, label)
