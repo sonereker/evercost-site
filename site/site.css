@@ -82,3 +82,4 @@ th,td{text-align:left;vertical-align:top;padding:11px 16px 11px 0;border-bottom:
 kbd{display:grid;place-items:center;min-width:28px;height:28px;padding:0 6px;border-radius:7px;background:light-dark(#f4f5f6,#333336);box-shadow:0 0 0 1px var(--line),0 1.5px 0 1px var(--line);font:500 14px/1 -apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif}
 .page>.keys{margin:14px auto 28px}
 @media(max-width:720px){.stage .er em{padding-left:calc(var(--u)*29)}.keys{padding-inline:16px}}
+@media(min-width:721px){.app .get{display:grid;grid-template-columns:repeat(2,max-content)}.app .price{grid-column:1/-1}}

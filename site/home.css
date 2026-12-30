@@ -65,3 +65,7 @@ main mark:not(.demo mark){--m:light-dark(#a5ebc6,#14704a);padding-inline:.08em;m
 .facts dt{display:flex;align-items:center;gap:12px}.facts .em{flex:none;width:22px;height:22px;margin:0}.facts dd{margin-left:34px}
 @media(max-width:900px){.tabs button[aria-pressed=true]{background:var(--g)}}
 @media(max-width:720px){.sec:has(.keyrow){display:none}.sec:has(.facts){padding-top:72px}}
+.dev .in{grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 64px;align-items:stretch}.dev .in>div{display:flex;flex-direction:column;justify-content:space-between;gap:44px}
+.duo.android .ipad{border-radius:16px}.duo.android .phone{border-radius:11%/5%}
+.hero .get{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.hero .get button{justify-content:center}
+@media(max-width:900px){.dev .in{grid-template-columns:minmax(0,1fr);gap:0}.dev .in>div+div{padding-top:150px}}
