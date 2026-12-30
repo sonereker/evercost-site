@@ -47,7 +47,11 @@
 
 .hero>.lead{padding-top:0}.hero .sub{margin-top:22px;max-width:23em;font-size:clamp(22px,2.3vw,27px);line-height:1.3;letter-spacing:-.015em;font-weight:600;color:var(--ink);text-wrap:balance}
 .hrs{margin:0;display:grid;gap:22px}.hrs div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:baseline}.hrs dt{font-size:17px}.hrs dd{margin:0;font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}
-.hrs i{grid-column:1/-1;height:24px;border-radius:6px;background:var(--c)}
+.hrs i{grid-column:1/-1;height:16px;border-radius:99px;background:var(--c)}
 .hrs .house{--c:light-dark(#1dc274,#3ddc84)}.hrs .car{--c:light-dark(#ff7a1a,#ff9340)}.hrs .bills{--c:light-dark(#2f9bff,#4fb3ff)}.hrs .rest{--c:light-dark(#a95bfa,#c68aff)}.hrs .left{--c:light-dark(#d5d8dc,#4a4b4f);margin-top:6px;padding-top:24px;border-top:1px solid var(--line)}.hrs .left dt{font-weight:600}
 .lost .from{margin-top:20px;font-size:15px}
 @media(max-width:900px){.hero p:not(.price) b{font-weight:400;color:inherit}}
+.ready{--c:var(--ink)}.ready h3{margin:0 0 18px;padding-bottom:12px;border-bottom:1px solid var(--line);font-size:17px;font-weight:600}.ready dl+h3{margin-top:40px}.ready h2 span{display:block}.ready .less span{grid-column:1/-1;font-size:17px;color:var(--dim)}
+@media(min-width:901px){.ready{grid-template-columns:minmax(0,6fr) minmax(0,5fr)}.ready>:first-child{order:1}}
+@media(min-width:721px){.ways.four{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(min-width:1060px){.ways.four{grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 36px}}
+.keep h3{margin:0;padding-bottom:12px;font-size:17px;font-weight:600}.then{margin:0}.then div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px;padding:18px 0;border-top:1px solid var(--line)}.then dd{position:relative;margin:0;font-size:20px;font-variant-numeric:tabular-nums}.then s{margin-right:12px;color:var(--dim)}.then b{font-weight:600}.then .sum{border-top:2px solid var(--ink)}.then .sum dt{font-weight:600}.then .sum dd{font-size:26px}
