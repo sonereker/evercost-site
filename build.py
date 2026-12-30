@@ -6,7 +6,7 @@ import json
 import re
 from pathlib import Path
 
-from drawings import demo, demo_data, draw
+from drawings import demo, demo_data, draw, sign
 
 ROOT = Path(__file__).parent
 SITE, CONTENT = ROOT / "site", ROOT / "content"
@@ -119,6 +119,7 @@ def render(page, pages, buttons):
     if "{{cards}}" in page["body"]:
         page["body"] = page["body"].replace("{{cards}}", cards(chosen))
     page["body"] = re.sub(r"\{\{draw (\w+): (.*?)\}\}", draw, page["body"])
+    page["body"] = re.sub(r"\{\{icon (\S+)\}\}", sign, page["body"])
     page["body"] = re.sub(r"\{\{file (\S+)\}\}", lambda m: versioned(m[1]), page["body"])
     main = f'<main>\n{page["body"].strip()}\n</main>' if is_home else article(page, pages, buttons)
     title, description = html.escape(page["title"]), html.escape(page["description"])

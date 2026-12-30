@@ -20,10 +20,17 @@ EXPENSES = [
 ]
 
 
+def shapes(name):
+    return " ".join(re.search(r"<svg[^>]*>(.*)</svg>", (ICONS / f"{name}.svg").read_text(), re.S)[1].split())
+
+
 def icon(name, size, kind=""):
-    inner = re.search(r"<svg[^>]*>(.*)</svg>", (ICONS / f"{name}.svg").read_text(), re.S)[1]
-    inner = " ".join(inner.split())
-    return f'<svg class="ic s{size} {kind}" viewBox="0 0 24 24">{inner}</svg>'
+    return f'<svg class="ic s{size} {kind}" viewBox="0 0 24 24">{shapes(name)}</svg>'
+
+
+def sign(match):
+    """An icon beside the page's own text, for {{icon name}}."""
+    return f'<svg class="em" viewBox="0 0 24 24" aria-hidden="true">{shapes(match[1])}</svg>'
 
 
 def exact(amount):
